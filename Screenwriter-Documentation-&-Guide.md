@@ -1,5 +1,3 @@
-# Screenwriter Documentation & Guide
-
 Welcome to the Screenwriter Wiki! 
 
 This is your source for anything not covered by the code comments and in-engine tooltips you will have gotten with your copy of the Plugin. If you discover anything not covered by this or the source code, feel free to email the Screenwriter [support address](mailto:alexander.goss.market@outlook.com.au), or contact me via my github account!
