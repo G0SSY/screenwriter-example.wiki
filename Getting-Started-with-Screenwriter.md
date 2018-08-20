@@ -1,7 +1,7 @@
 # Preamble
 Screenwriter has been designed to work in many scenarios where the Game Designer wishes to integrate the story telling of a video game with its gameplay logic, without coupling the story telling into that logic.
 
-This ideal can be achieved through the smart design of Screenwriter object types: Actions, Directions and Branch Conditions. 
+This ideal can be achieved through the smart design of Screenwriter object types: Actions, Directions and Branch Conditions. Also, you will sometimes have Scenes with different overall operation requirements, such as Per scene settings, or more complicated branching logic, in which cases you would extend the Act and Branch objects.
 
 ## Actions
 The workhorse of the plugin. Analogous to a "Line" in Screenplay, these will contain a line of dialogue, references to voice and animation assets, and potentially the logic to execute the features of your game that will play them. Some examples of Actions that you might implement:
@@ -27,22 +27,9 @@ Each time you link two Actions together, Screenwriter creates a Branch object fo
 * Player has a weapon drawn
 * Player has at least 10 of an item in their Inventory
 
-# Creating your first Scene
-In this guide, we'll recreate the steps that led to the creation of the simple "Dialogue Example" map of the Example Project. To follow this guide, you'll first want to create yourself a new Project, using the Third Person Blueprint Template.
+## Act
+An Act contains all your Actions and Directions that actually perform the scene Logic, however, you may want different kinds of scenes, for example, non-interactive and interactive. To differentiate between the two, you could:
+* Create a custom Act object, with an Enumeration of each scene type.
 
-## Requirements
-First up, we need to figure out what features we want our scene to have:
-
-* The player can approach an NPC and start a Dialogue.
-* The player's camera is positioned "closeup over the shoulder" during a Scene.
-* Multiple NPCs can be involved in a Dialogue
-* NPCs can turn to face a character (e.g. the player) during a Scene
-* NPCs can have lines of dialogue, with no voice or animations.
-* NPCs nodes will be shown as a Subtitle, for a time set per line.
-* NPCs will always "choose" the first available node.
-* Once an NPC node has finished, the next set of nodes will be retrieved.
-* The player can have lines of dialogue.
-* Lines of Dialogue for the player will be shown as a list in a UI. Each line can be chosen using a mouse (or gamepad).
-* The player choosing a node will instantly continue the scene to the next set of nodes.
-* Only a single Action (node) may be "running" at a time.
-* The scene is finished when an NPC or Player "leaf" node has finished running.
+## Branch
+Do you have a set of Conditions that you need to always evaluate? Create a custom Branch with these Conditions pre-filled, then use it instead of the base branch type!
